@@ -64,3 +64,10 @@ func TestSummarizeNoneKey(t *testing.T) {
 		t.Fatalf("unexpected aggregate: %+v", groups)
 	}
 }
+
+func TestSummarizeRejectsUnknownKey(t *testing.T) {
+	spans := []trace.Span{{Route: "/a", DurationMS: 10}}
+	if _, err := Summarize(spans, "path"); err == nil {
+		t.Fatal("expected error for unknown group key")
+	}
+}
